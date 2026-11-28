@@ -1,0 +1,363 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263d34">
+
+<!-- 検索エンジンへの登録を防ぐ設定 -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+
+<title>管理者ページ｜脚本アーカイブ</title>
+
+<style>
+:root{
+  --green:#263d34;
+  --green2:#3d594b;
+  --paper:#f2ead9;
+  --paper2:#e7dcc6;
+  --ink:#352f28;
+  --muted:#786e5e;
+  --red:#8e4038;
+  --gold:#a58b5d;
+  --line:#cbbd9f;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+  line-height:1.7;
+}
+
+.top{
+  background:var(--green);
+  color:var(--paper);
+  padding:25px max(20px,calc((100% - 1000px)/2));
+  border-bottom:5px double var(--gold);
+}
+
+.top small{
+  letter-spacing:.2em;
+  color:#d2c2a1;
+}
+
+.top h1{
+  font-weight:500;
+  margin:4px 0;
+}
+
+.wrap{
+  max-width:1000px;
+  margin:28px auto;
+  padding:0 20px;
+}
+
+.panel{
+  background:#f7f1e5;
+  border:1px solid var(--line);
+  padding:22px;
+  margin:18px 0;
+}
+
+.note{
+  background:var(--paper2);
+  border-left:3px solid var(--gold);
+  padding:13px;
+  font-size:13px;
+}
+
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+button,.btn{
+  border:1px solid var(--green);
+  background:var(--green);
+  color:white;
+  padding:9px 14px;
+  cursor:pointer;
+  text-decoration:none;
+  font:inherit;
+  font-size:13px;
+}
+
+button:hover,.btn:hover{
+  background:var(--green2);
+}
+
+button.red{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+button.light{
+  background:transparent;
+  color:var(--green);
+}
+
+label{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin:10px 0;
+}
+
+input,select,textarea{
+  display:block;
+  width:100%;
+  padding:10px;
+  border:1px solid var(--line);
+  background:#fffaf1;
+  color:var(--ink);
+  font:14px inherit;
+  margin-top:4px;
+}
+
+textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.work{
+  border-top:1px solid var(--line);
+  padding:13px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+
+.work small{
+  display:block;
+  color:var(--muted);
+}
+
+.version{
+  border:1px solid var(--line);
+  padding:12px;
+  margin:10px 0;
+  background:#fbf7ee;
+}
+
+.application-item{
+  border:1px solid var(--line);
+  padding:12px;
+  margin:10px 0;
+  background:#fbf7ee;
+}
+
+.application-item summary{
+  cursor:pointer;
+  font-weight:600;
+}
+
+.application-detail{
+  font-size:13px;
+  margin-top:12px;
+}
+
+.application-detail p{
+  margin:5px 0;
+}
+
+.application-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.application-actions select{
+  max-width:180px;
+}
+
+.app-meta{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.hidden{
+  display:none;
+}
+
+.status{
+  font-size:13px;
+  color:var(--red);
+  margin-left:8px;
+}
+
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr}
+  .work{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <small>THEATRE SCRIPT ARCHIVE / MANAGEMENT</small>
+  <h1>脚本アーカイブ　管理者ページ</h1>
+  <div>作品・公開バージョン・上演申請の管理</div>
+</header>
+
+<main class="wrap">
+
+  <!-- ログイン -->
+  <section class="panel" id="loginPanel">
+    <h2>管理者ログイン</h2>
+    <p>登録した管理者アカウントでログインしてください。</p>
+
+    <label>
+      メールアドレス
+      <input id="loginEmail" type="email" autocomplete="username">
+    </label>
+
+    <label>
+      パスワード
+      <input id="loginPassword" type="password" autocomplete="current-password">
+    </label>
+
+    <div class="toolbar">
+      <button id="loginButton">ログイン</button>
+      <span class="status" id="loginStatus"></span>
+    </div>
+  </section>
+
+  <!-- 管理画面 -->
+  <div id="adminArea" class="hidden">
+
+    <div class="toolbar" style="justify-content:flex-end">
+      <span id="signedInAs" style="font-size:12px;color:var(--muted)"></span>
+      <button class="light" id="logoutButton">ログアウト</button>
+    </div>
+
+    <div class="note">
+      <b>使い方</b><br>
+      ここで作品やバージョンを追加・編集するとSupabaseに保存され、公開ページにも反映されます。<br>
+      PDFは各バージョンの「PDFファイルをアップロード」から登録してください。<br>
+      <b>管理者専用：</b>登録済みの管理者アカウントでログインした場合のみ編集できます。
+    </div>
+
+    <div class="toolbar">
+      <a class="btn" href="index.html">← 公開ページへ戻る</a>
+      <button id="newWork">＋ 新しい作品を追加</button>
+    </div>
+
+    <!-- 作品一覧 -->
+    <section class="panel">
+      <h2>登録されている作品</h2>
+      <div id="workList"></div>
+    </section>
+
+    <!-- 上演申請 -->
+    <details class="panel" id="applicationPanel">
+      <summary style="cursor:pointer;font-size:20px">
+        上演申請の管理（開く・閉じる）
+      </summary>
+
+      <div style="padding-top:12px">
+        <p style="font-size:13px;color:var(--muted)">
+          届いた申請を確認できます。申請の状態は「未確認」「確認中」のみです。
+        </p>
+
+        <div class="toolbar">
+          <button type="button" class="light" id="reloadApplications">
+            申請を再読み込み
+          </button>
+
+          <select id="applicationFilter" style="max-width:220px">
+            <option value="all">すべての申請</option>
+            <option value="未確認">未確認</option>
+            <option value="確認中">確認中</option>
+          </select>
+
+          <span id="applicationCount" class="status"></span>
+        </div>
+
+        <div id="applicationMessage" class="status"></div>
+        <div id="applicationList"></div>
+      </div>
+    </details>
+
+    <!-- 作品編集 -->
+    <section class="panel hidden" id="editor">
+
+      <h2 id="editorTitle">作品を追加</h2>
+
+      <input type="hidden" id="workId">
+
+      <div class="grid">
+
+        <label>
+          作品タイトル *
+          <input id="title" required>
+        </label>
+
+        <label>
+          作品ID（英数字）
+          <input id="id" placeholder="例：newwork">
+        </label>
+
+        <label>
+          上演時間
+          <input id="runtime" placeholder="約30分">
+        </label>
+
+        <label>
+          出演人数
+          <input id="cast" type="number" min="1" value="2">
+        </label>
+
+      </div>
+
+      <label>
+        あらすじ・紹介文
+        <textarea id="description" placeholder="作品一覧に表示する紹介文"></textarea>
+      </label>
+
+      <h3>公開バージョン</h3>
+
+      <div id="versions"></div>
+
+      <button type="button" class="light" id="addVersion">
+        ＋ バージョンを追加
+      </button>
+
+      <div class="toolbar">
+        <button id="saveWork">保存する</button>
+        <button type="button" class="light" id="cancel">キャンセル</button>
+        <span class="status" id="status"></span>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

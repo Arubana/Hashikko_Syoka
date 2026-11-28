@@ -1,0 +1,1731 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263d34">
+<title>はしっこ書架｜Hashikko Syoka</title>
+
+<style>
+:root{
+  --green:#263d34;
+  --green2:#3d594b;
+  --paper:#f2ead9;
+  --paper2:#e7dcc6;
+  --ink:#352f28;
+  --muted:#786e5e;
+  --red:#8e4038;
+  --gold:#a58b5d;
+  --line:#cbbd9f;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+  line-height:1.8;
+}
+
+a{color:inherit}
+
+.wrap{
+  max-width:1100px;
+  margin:auto;
+  padding:0 24px;
+}
+
+.topline{
+  background:var(--green);
+  color:#e9dfca;
+  font:11px Georgia,serif;
+  letter-spacing:.18em;
+  padding:9px 0;
+}
+
+header{
+  background:var(--green);
+  color:#f2ead9;
+  padding:24px 0 34px;
+  border-bottom:5px double var(--gold);
+}
+
+.brand{text-align:center}
+
+.brand small{
+  letter-spacing:.25em;
+  color:#d2c2a1;
+  font:11px Georgia,serif;
+}
+
+.brand h1{
+  font-size:clamp(30px,5vw,52px);
+  font-weight:500;
+  letter-spacing:.12em;
+  margin:4px 0;
+}
+
+.brand p{
+  font-size:12px;
+  letter-spacing:.12em;
+  color:#d9cdb5;
+  margin:0;
+}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:clamp(12px,3vw,32px);
+  flex-wrap:wrap;
+  margin-top:24px;
+  font-size:13px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#f2ead9;
+  border-bottom:1px solid transparent;
+}
+
+nav a:hover{border-color:var(--gold)}
+
+.hero{padding:34px 0 30px}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:26px;
+  align-items:center;
+}
+
+.eyebrow{
+  font:11px Georgia,serif;
+  letter-spacing:.2em;
+  color:var(--red);
+}
+
+.hero h2{
+  font-size:clamp(27px,4vw,43px);
+  font-weight:500;
+  line-height:1.45;
+  margin:10px 0;
+}
+
+.hero p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* メイン写真 */
+
+.photo-placeholder{
+  width:100%;
+  height:220px;
+  min-height:0;
+  padding:0;
+  position:relative;
+  overflow:hidden;
+  background:#d8c8a9;
+  border:8px solid #e8ddc8;
+  outline:1px solid var(--line);
+}
+
+.photo-placeholder img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+@media(max-width:720px){
+  .photo-placeholder{
+    height:160px;
+  }
+}
+/* お知らせ */
+
+.notice{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  font-size:12px;
+  color:var(--muted);
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.notice b{
+  color:var(--red);
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+
+.notice.hidden{display:none}
+
+.notice span{
+  white-space:pre-line;
+  display:block;
+  flex:1;
+  line-height:2;
+}
+
+section{
+  padding:42px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:22px;
+}
+
+.section-head h2{
+  font-weight:500;
+  font-size:27px;
+  margin:0;
+}
+
+.section-head small{
+  font:11px Georgia,serif;
+  letter-spacing:.18em;
+  color:var(--gold);
+}
+
+.tools{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid var(--line);
+  background:#faf6ed;
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  border-radius:0;
+}
+
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #a58b5d;
+  outline-offset:1px;
+}
+
+.table-wrap{
+  overflow-x:auto;
+  border-top:2px solid var(--green);
+}
+
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:600px;
+  font-size:13px;
+}
+
+th{
+  text-align:left;
+  background:var(--paper2);
+  font-weight:500;
+  color:#554b3d;
+}
+
+th,td{
+  padding:13px 12px;
+  border-bottom:1px solid var(--line);
+}
+
+td small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.pill{
+  display:inline-block;
+  border:1px solid var(--gold);
+  padding:1px 8px;
+  font-size:10px;
+  color:#6b5737;
+  white-space:nowrap;
+}
+
+.btn{
+  display:inline-block;
+  border:1px solid var(--green);
+  background:var(--green);
+  color:#f5eddd;
+  padding:7px 12px;
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:.05em;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.btn:hover{background:var(--green2)}
+
+.btn.red{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.btn.light{
+  background:transparent;
+  color:var(--green);
+}
+
+.btn.small{padding:5px 9px}
+
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.card{
+  border:1px solid var(--line);
+  padding:17px;
+  background:#f7f1e5;
+}
+
+.card .meta{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.card h3{
+  font-size:18px;
+  font-weight:500;
+  margin:8px 0;
+}
+
+.card p{
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 12px;
+}
+
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+
+.list{
+  padding-left:20px;
+  font-size:13px;
+}
+
+.list li{margin:7px 0}
+
+.rulebox{
+  background:var(--paper2);
+  padding:18px;
+  border-left:3px solid var(--gold);
+  font-size:13px;
+}
+
+/* 上演申請フォーム */
+
+#application{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  width:100%;
+  max-width:100%;
+  margin:0;
+}
+
+#application label{
+  display:block;
+  min-width:0;
+  font-size:12px;
+  color:var(--muted);
+}
+
+#application label.full{
+  grid-column:1/-1;
+}
+
+#application input,
+#application select,
+#application textarea{
+  display:block;
+  width:100%;
+  margin-top:5px;
+}
+
+#application textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+.checkline{
+  display:flex !important;
+  gap:8px;
+  align-items:flex-start;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.checkline input{
+  width:auto !important;
+  margin-top:5px !important;
+}
+
+/* フッター */
+
+footer{
+  background:var(--green);
+  color:#e9dfca;
+  padding:30px 0;
+  text-align:center;
+  font-size:11px;
+}
+
+footer small{
+  color:#cbbd9f;
+  letter-spacing:.12em;
+}
+
+/* 脚本閲覧画面 */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#161b18b8;
+  z-index:10;
+  padding:20px;
+  overflow:auto;
+}
+
+.modal.open{display:block}
+
+.modal-box{
+  max-width:760px;
+  margin:5vh auto;
+  background:var(--paper);
+  padding:26px;
+  border:5px double var(--gold);
+}
+
+.modal-top{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+}
+
+.modal h2{font-weight:500}
+
+.reading{
+  white-space:pre-wrap;
+  background:#faf6ed;
+  border:1px solid var(--line);
+  padding:22px;
+  line-height:2.1;
+  font-size:14px;
+}
+
+.close{
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:7px 12px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.empty{
+  padding:28px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  display:none;
+}
+
+/* 感想欄 */
+
+.comment-section{
+  margin-top:35px;
+  padding-top:25px;
+  border-top:2px solid var(--green);
+}
+
+.comment-section h3{
+  font-size:20px;
+  font-weight:500;
+  margin:0 0 5px;
+}
+
+.comment-description{
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 18px;
+}
+
+.comment-form{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  background:#eae0cd;
+  padding:17px;
+  margin-bottom:20px;
+}
+
+.comment-form label{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.comment-form input,
+.comment-form textarea{
+  display:block;
+  margin-top:5px;
+}
+
+.comment-form textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+.comment-message{
+  font-size:12px;
+  color:var(--red);
+}
+
+.comment-list{
+  display:grid;
+  gap:12px;
+}
+
+.comment-item{
+  border:1px solid var(--line);
+  background:#faf6ed;
+  padding:15px;
+}
+
+.comment-item-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:12px;
+}
+
+.comment-item-name{font-weight:bold}
+
+.comment-item-date{color:var(--muted)}
+
+.comment-item-body{
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin-top:9px;
+}
+
+.comment-empty{
+  color:var(--muted);
+  font-size:12px;
+  padding:15px 0;
+}
+
+.history-empty{
+  font-size:13px;
+  color:var(--muted);
+  padding:20px;
+  border:1px solid var(--line);
+}
+
+/* スマートフォン */
+
+@media(max-width:720px){
+  .wrap{padding:0 16px}
+
+  .hero-grid,
+  .two-col{
+    grid-template-columns:1fr;
+  }
+
+  .photo-placeholder{height:200px}
+
+  .tools{grid-template-columns:1fr}
+
+  .cards{grid-template-columns:1fr}
+
+  #application{
+    grid-template-columns:1fr;
+  }
+
+  #application label.full{
+    grid-column:auto;
+  }
+
+  .section-head{
+    align-items:start;
+    flex-direction:column;
+  }
+
+  .modal-box{padding:17px}
+}
+.sns-link{
+  display:inline-block;
+  color:#e9dfca;
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+  padding:2px 8px;
+  font-size:13px;
+}
+
+.sns-link:hover{
+  color:#fff;
+  border-color:#fff;
+}
+
+/* フッター */
+
+footer{
+  background:var(--green);
+  color:#e9dfca;
+  padding:42px 0 18px;
+  text-align:left;
+  border-top:5px double var(--gold);
+  position:relative;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  padding-bottom:30px;
+}
+
+.footer-copy small{
+  font:11px Georgia,serif;
+  letter-spacing:.2em;
+  color:var(--gold);
+}
+
+.footer-copy h2{
+  font-size:25px;
+  font-weight:500;
+  letter-spacing:.12em;
+  margin:5px 0;
+}
+
+.footer-copy p{
+  font-size:12px;
+  color:#cbbd9f;
+  margin:0;
+}
+
+.footer-x{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:190px;
+  padding:15px 18px;
+  color:#e9dfca;
+  text-decoration:none;
+  border:1px solid #8d8065;
+  background:#30483d;
+  transition:.25s;
+}
+
+.footer-x:hover{
+  background:#405b4c;
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.footer-x-mark{
+  font:25px Arial,sans-serif;
+}
+
+.footer-x small{
+  display:block;
+  font:9px Georgia,serif;
+  letter-spacing:.13em;
+  color:var(--gold);
+}
+
+.footer-x strong{
+  display:block;
+  font-size:13px;
+  font-weight:500;
+}
+
+.footer-arrow{
+  margin-left:auto;
+  color:var(--gold);
+  font-size:18px;
+}
+
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  border-top:1px solid #647367;
+  padding-top:14px;
+  color:#b9ad96;
+  font:10px Georgia,serif;
+  letter-spacing:.12em;
+}
+
+@media(max-width:720px){
+  .footer-inner{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .footer-x{
+    width:100%;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    gap:5px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+  <div class="wrap"></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <small>Hashikko Syoka</small>
+      <h1>はしっこ書架</h1>
+      <p></p>
+    </div>
+
+    <nav>
+      <a href="#works">脚本一覧</a>
+      <a href="#new">新着・更新</a>
+      <a href="#apply">上演申請</a>
+      <a href="#about">利用案内</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- トップ -->
+
+<section class="hero">
+  <div class="hero-grid">
+
+    <div>
+      <div class="eyebrow">Welcome to my bookshelf</div>
+
+      <h2>はしっこ書架</h2>
+
+      <p>
+        高校一年生からちまちまと書き続けてきた脚本を公開しています。
+        舞台になったものから、誰も目を通していない脚本までいろいろ載せています。
+        拙い文章ばかりですが、お気に入りがあれば幸いです。
+      </p>
+
+      <a class="btn" href="#works">脚本を探す　→</a>
+    </div>
+
+    <div class="photo-placeholder">
+      <img
+        src="./101.jpg"
+        alt="演劇の写真"
+        onerror="this.hidden=true;this.nextElementSibling.style.display='grid';"
+      >
+      <div class="photo-error">
+        写真を読み込めませんでした。<br>
+        101.jpg の名前と保存場所を確認してください。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- お知らせ -->
+
+<div class="notice hidden" id="siteNotice">
+  <b>お知らせ</b>
+  <span id="siteNoticeText"></span>
+</div>
+
+<!-- 脚本一覧 -->
+
+<section id="works">
+
+  <div class="section-head">
+    <div>
+      <small>COLLECTION / 01</small>
+      <h2>脚本一覧</h2>
+    </div>
+
+    <span class="meta" id="count">読み込み中</span>
+  </div>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="タイトル・キーワードで検索">
+
+    <select id="cast">
+      <option value="">上演人数（指定なし）</option>
+      <option value="2">2人</option>
+      <option value="3">3人</option>
+      <option value="4">4人以上</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>タイトル</th>
+          <th>上演時間</th>
+          <th>バージョン</th>
+          <th>閲覧・ダウンロード</th>
+        </tr>
+      </thead>
+
+      <tbody id="scriptRows"></tbody>
+    </table>
+  </div>
+
+  <div class="empty" id="empty">
+    該当する脚本がありません。
+  </div>
+
+</section>
+
+<!-- 新着・更新履歴 -->
+
+<section id="new">
+
+  <div class="section-head">
+    <div>
+      <small>RECENTLY ADDED</small>
+      <h2>新着・更新履歴</h2>
+    </div>
+  </div>
+
+  <div class="cards" id="historyCards">
+    <div class="history-empty">
+      更新履歴を読み込んでいます…
+    </div>
+  </div>
+
+</section>
+
+<!-- 上演申請 -->
+
+<section id="apply">
+
+  <div class="section-head">
+    <div>
+      <small>PERFORMANCE APPLICATION</small>
+      <h2>上演申請</h2>
+    </div>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted)">
+    上演を希望される方は、以下の項目をご記入ください。
+    送信された申請は管理者ページで確認します。
+  </p>
+
+  <form id="application">
+
+    <label>
+      学校名・団体名 *
+      <input required name="group" placeholder="例：〇〇高校 演劇部">
+    </label>
+
+    <label>
+      申請者氏名 *
+      <input required name="person" placeholder="お名前">
+    </label>
+
+    <label>
+      メールアドレス *
+      <input required type="email" name="email" placeholder="example@example.com">
+    </label>
+
+    <label>
+      上演したい作品 *
+      <select required name="work" id="applyWork">
+        <option value="">作品を選択</option>
+      </select>
+    </label>
+
+    <label>
+      希望バージョン
+      <input name="version" placeholder="例：第2版・改訂版">
+    </label>
+
+    <label>
+      上演予定日
+      <input name="date" type="date">
+    </label>
+
+    <label>
+      上演予定会場
+      <input name="venue" placeholder="会場名・所在地">
+    </label>
+
+    <label>
+      上演目的
+      <select name="purpose">
+        <option>文化祭</option>
+        <option>大会・コンクール</option>
+        <option>自主公演</option>
+        <option>授業・校内発表</option>
+        <option>その他</option>
+      </select>
+    </label>
+
+    <label class="full">
+      備考・質問
+      <textarea name="note" placeholder="上演人数や上演条件についての質問など"></textarea>
+    </label>
+
+    <label class="full checkline">
+      <input required type="checkbox" name="agree">
+      利用規約・著作権に関する注意事項を確認しました。
+    </label>
+
+    <div class="full">
+      <button class="btn red" type="submit">
+        申請内容を確認する
+      </button>
+
+      <span id="formMessage" style="font-size:12px;color:var(--red)"></span>
+    </div>
+
+  </form>
+
+</section>
+
+<!-- 利用案内 -->
+
+<section id="about">
+
+  <div class="section-head">
+    <div>
+      <small>GUIDE & POLICY</small>
+      <h2>利用案内・著作権</h2>
+    </div>
+  </div>
+
+  <div class="two-col">
+
+    <div>
+      <h3 style="font-weight:500">ご利用にあたって</h3>
+
+      <ul class="list">
+        <li>脚本の著作権は、作品の権利者に帰属します。</li>
+        <li>上演をしていただける場合の上演・改変・翻案の可否は、お聞きいただけると有難いです。</li>
+        <li>作者名・出典を明記してください。</li>
+        <li>第三者へのPDF再配布は禁止します。</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 style="font-weight:500">脚本のバージョンについて</h3>
+
+      <p style="font-size:13px;color:var(--muted)">
+        同じ作品に複数の版がある場合、上演前に版の違いと更新日を確認してください。
+        上演時は、申請した版を使用してください。
+      </p>
+
+      <div class="rulebox">
+        <b>もし何かあれば</b><br>
+        もし何かあればTwitterのKano(https://x.com/engk_0503)までご連絡ください。 </div>
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+
+    <div class="footer-inner">
+
+      <div class="footer-copy">
+        <small>Hashikko Syoka</small>
+        <h2>はしっこ書架</h2>
+        <p></p>
+      </div>
+
+      <a class="footer-x"
+         href="https://x.com/engk_0503"
+         target="_blank"
+         rel="noopener noreferrer">
+        <span class="footer-x-mark"></span>
+        <span>
+          <small>AUTHOR'S ACCOUNT</small>
+          <strong>サイト主(Kano)のTwitter</strong>
+        </span>
+        <span class="footer-arrow">↗</span>
+      </a>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© HASHIKKO SYOKA</span>
+      <span>ALL RIGHTS RESERVED.</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- 脚本閲覧モーダル -->
+
+<div class="modal" id="reader">
+
+  <div class="modal-box">
+
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">READING ROOM</div>
+        <h2 id="readerTitle"></h2>
+        <small id="readerVersion"></small>
+      </div>
+
+      <button class="close" onclick="closeReader()">
+        閉じる ×
+      </button>
+    </div>
+
+    <div class="reading" id="readerBody"></div>
+
+    <!-- 感想欄 -->
+
+    <div class="comment-section" id="commentSection">
+
+      <h3>この脚本への感想</h3>
+
+      <p class="comment-description">
+        作品を読んだ感想や、上演についての感想などをお寄せください。
+        個人情報や連絡先は書き込まないでください。
+      </p>
+
+      <div class="comment-form">
+
+        <label>
+          お名前（空欄の場合は匿名）
+          <input id="commentName" maxlength="30" placeholder="匿名">
+        </label>
+
+        <label>
+          感想
+          <textarea
+            id="commentText"
+            maxlength="500"
+            placeholder="この脚本を読んだ感想を書いてください。"
+            required
+          ></textarea>
+        </label>
+
+        <div>
+          <button class="btn red" id="commentSubmit" type="button">
+            感想を投稿する
+          </button>
+        </div>
+
+        <div class="comment-message" id="commentMessage"></div>
+
+      </div>
+
+      <div id="commentList" class="comment-list">
+        <div class="comment-empty">
+          感想を読み込んでいます…
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+
+/* 初期サンプル脚本 */
+
+const defaultScripts=[
+  {
+    id:"irohare",
+    title:"色晴",
+    cast:2,
+    runtime:"約45分",
+    description:"",
+    versions:[
+      {
+        name:"第1版・初稿",
+        date:"2026.10.01",
+        pdf:"pdf/irohare_v1_sample.pdf",
+        body:"【本文差し替え用サンプル】\n\nここに脚本本文を掲載します。\n\nト書きや台詞を含む全文を、実際の作品に差し替えてください。\n\n―― 幕 ――"
+      },
+      {
+        name:"第2版・改訂版",
+        date:"2026.10.20",
+        pdf:"pdf/irohare_v2_sample.pdf",
+        body:"【第2版・本文差し替え用サンプル】\n\n改訂した脚本本文をここに掲載します。"
+      },
+      {
+        name:"第3版・上演用",
+        date:"2026.11.22",
+        pdf:"pdf/irohare_v3_sample.pdf",
+        body:"【第3版・本文差し替え用サンプル】\n\n上演用の確定稿をここに掲載します。"
+      }
+    ]
+  },
+  {
+    id:"haru",
+    title:"春思、隅っこの舞台にて。",
+    cast:3,
+    runtime:"約30分",
+    description:"",
+    versions:[
+      {
+        name:"第1版・初稿",
+        date:"2026.11.18",
+        pdf:"pdf/harushi_v1_sample.pdf",
+        body:"【本文差し替え用サンプル】\n\nここに「春思、隅っこの舞台にて。」の脚本本文を掲載します。"
+      }
+    ]
+  },
+  {
+    id:"sample",
+    title:"作品サンプル",
+    cast:4,
+    runtime:"約20分",
+    description:"",
+    versions:[
+      {
+        name:"第1版",
+        date:"2026.11.01",
+        pdf:"pdf/sample_v1_sample.pdf",
+        body:"【本文差し替え用サンプル】\n\nここに脚本本文を掲載します。"
+      }
+    ]
+  }
+];
+
+/* Supabase接続 */
+
+const db=window.supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_ANON_KEY
+);
+
+let scripts=defaultScripts;
+let currentCommentScriptId=null;
+
+const rows=document.getElementById("scriptRows");
+
+/* HTMLエスケープ */
+
+function escapeHtml(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function escapeAttr(v){
+  return String(v??"").replace(/[^a-zA-Z0-9_-]/g,"");
+}
+
+function safePdfUrl(value){
+  const url=String(value||"").trim();
+
+  if(!url)return "";
+
+  if(/^https?:\/\//i.test(url))return url;
+
+  if(url.startsWith("/")||/^[a-zA-Z0-9_./-]+$/.test(url)){
+    if(url.includes(".."))return "";
+    return url;
+  }
+
+  return "";
+}
+
+/* 脚本一覧の表示 */
+
+function render(){
+
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const c=document.getElementById("cast").value;
+
+  const filtered=scripts.filter(s=>
+    (!q||(String(s.title||"")+" "+String(s.description||"")).toLowerCase().includes(q))&&
+    (!c||(c==="4"?Number(s.cast)>=4:Number(s.cast)===Number(c)))
+  );
+
+  rows.innerHTML=filtered.map(s=>`
+    <tr>
+      <td>
+        <strong>${escapeHtml(s.title)}</strong>
+        <small>${Number(s.cast)||"—"}人</small>
+      </td>
+
+      <td>${escapeHtml(s.runtime||"未設定")}</td>
+
+      <td>${(s.versions||[]).length}版</td>
+
+      <td>
+        <div class="actions">
+          <button class="btn small" onclick="showVersions('${escapeAttr(s.id)}')">
+            版を選ぶ
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+
+  document.getElementById("count").textContent=
+    `${filtered.length}作品を表示`;
+
+  document.getElementById("empty").style.display=
+    filtered.length?"none":"block";
+
+  refreshApplyWorks();
+}
+
+/* バージョン選択 */
+
+function showVersions(id){
+
+  const s=scripts.find(x=>String(x.id)===String(id));
+
+  if(!s)return;
+
+  currentCommentScriptId=String(id);
+
+  document.getElementById("readerTitle").textContent=
+    s.title+" — 公開バージョン";
+
+  document.getElementById("readerVersion").textContent=
+    "読みたい版を選択してください";
+
+  document.getElementById("readerBody").innerHTML=
+    (s.versions||[]).map((v,i)=>{
+
+      const pdf=safePdfUrl(v.pdf);
+
+      return `
+        <div style="border-bottom:1px solid #cbbd9f;padding:12px 0">
+
+          <b>${escapeHtml(v.name)}</b>
+
+          <small style="display:block;color:#786e5e">
+            更新日：${escapeHtml(v.date||"")}
+          </small>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+
+            <button class="btn small"
+              onclick="readVersion('${escapeAttr(id)}',${i})">
+              サイトで読む
+            </button>
+
+            ${pdf?`
+              <a class="btn red small"
+                href="${escapeHtml(pdf)}"
+                target="_blank"
+                rel="noopener">
+                PDFを開く・ダウンロード
+              </a>
+            `:""}
+
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  document.getElementById("reader").classList.add("open");
+
+  loadComments(id);
+}
+
+/* 脚本本文 */
+
+function readVersion(id,i){
+
+  const s=scripts.find(x=>String(x.id)===String(id));
+  const v=s?.versions?.[i];
+
+  if(!s||!v)return;
+
+  document.getElementById("readerTitle").textContent=s.title;
+
+  document.getElementById("readerVersion").textContent=
+    (v.name||"")+" ／ "+(v.date||"");
+
+  document.getElementById("readerBody").textContent=
+    v.body||"本文は準備中です。";
+}
+
+/* 閲覧画面を閉じる */
+
+function closeReader(){
+
+  document.getElementById("reader").classList.remove("open");
+
+  currentCommentScriptId=null;
+}
+
+document.getElementById("reader").addEventListener("click",e=>{
+  if(e.target.id==="reader")closeReader();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeReader();
+});
+
+/* 検索 */
+
+["search","cast"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",render);
+});
+
+/* 上演申請の作品選択 */
+
+const applyWork=document.getElementById("applyWork");
+
+function refreshApplyWorks(){
+
+  if(!applyWork)return;
+
+  const current=applyWork.value;
+
+  applyWork.innerHTML=
+    '<option value="">作品を選択</option>';
+
+  scripts.forEach(s=>{
+
+    const o=document.createElement("option");
+
+    o.value=s.title;
+    o.textContent=s.title;
+
+    applyWork.appendChild(o);
+  });
+
+  if(current)applyWork.value=current;
+}
+
+/* お知らせの読み込み */
+
+async function loadSiteNotice(){
+
+  const noticeElement=document.getElementById("siteNotice");
+  const textElement=document.getElementById("siteNoticeText");
+
+  if(!noticeElement||!textElement)return;
+
+  try{
+
+    const {data,error}=await db
+      .from("site_notice")
+      .select("message")
+      .eq("id",1)
+      .eq("is_public",true)
+      .maybeSingle();
+
+    if(error)throw error;
+
+    if(!data||!data.message||!data.message.trim()){
+
+      noticeElement.classList.add("hidden");
+      return;
+    }
+
+    textElement.textContent=data.message;
+
+    noticeElement.classList.remove("hidden");
+
+  }catch(err){
+
+    console.error("お知らせの読み込みに失敗しました:",err);
+
+    noticeElement.classList.add("hidden");
+  }
+}
+
+/* 上演申請 */
+
+document.getElementById("application").addEventListener("submit",async e=>{
+
+  e.preventDefault();
+
+  const form=e.currentTarget;
+
+  const d=Object.fromEntries(new FormData(form).entries());
+
+  const message=document.getElementById("formMessage");
+
+  if(!confirm(
+    `次の内容で上演申請を送信します。\n\n団体：${d.group}\n申請者：${d.person}\n作品：${d.work}\n上演予定日：${d.date||"未定"}\n\n送信してよろしいですか？`
+  ))return;
+
+  message.textContent="送信しています…";
+
+  try{
+
+    const {error}=await db.from("performance_applications").insert([{
+
+      group_name:d.group,
+      applicant_name:d.person,
+      email:d.email,
+      work_title:d.work,
+      version:d.version||null,
+      performance_date:d.date||null,
+      venue:d.venue||null,
+      purpose:d.purpose||null,
+      note:d.note||null
+
+    }]);
+
+    if(error)throw error;
+
+    message.textContent=
+      "申請を送信しました。ありがとうございます。";
+
+    form.reset();
+
+  }catch(err){
+
+    console.error(err);
+
+    message.textContent=
+      "送信できませんでした。時間をおいて再度お試しください。";
+
+    alert("申請の送信に失敗しました："+err.message);
+  }
+});
+
+/* 感想一覧の読み込み */
+
+async function loadComments(scriptId){
+
+  const list=document.getElementById("commentList");
+  const message=document.getElementById("commentMessage");
+
+  list.innerHTML=
+    '<div class="comment-empty">感想を読み込んでいます…</div>';
+
+  message.textContent="";
+
+  try{
+
+    const {data,error}=await db
+      .from("script_comments")
+      .select("id,script_id,display_name,comment,created_at")
+      .eq("script_id",String(scriptId))
+      .eq("is_public",true)
+      .order("created_at",{ascending:false});
+
+    if(error)throw error;
+
+    if(!data||data.length===0){
+
+      list.innerHTML=
+        '<div class="comment-empty">まだ感想はありません。最初の感想を投稿してみませんか？</div>';
+
+      return;
+    }
+
+    list.innerHTML=data.map(item=>`
+
+      <article class="comment-item">
+
+        <div class="comment-item-head">
+
+          <span class="comment-item-name">
+            ${escapeHtml(item.display_name||"匿名")}
+          </span>
+
+          <span class="comment-item-date">
+            ${formatDate(item.created_at)}
+          </span>
+
+        </div>
+
+        <div class="comment-item-body">
+          ${escapeHtml(item.comment||"")}
+        </div>
+
+      </article>
+
+    `).join("");
+
+  }catch(err){
+
+    console.error("感想の読み込みに失敗しました",err);
+
+    list.innerHTML=
+      '<div class="comment-empty">感想を読み込めませんでした。時間をおいて再度お試しください。</div>';
+  }
+}
+
+/* 日付表示 */
+
+function formatDate(value){
+
+  if(!value)return "";
+
+  const date=new Date(value);
+
+  if(Number.isNaN(date.getTime()))return "";
+
+  return date.toLocaleDateString("ja-JP",{
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  });
+}
+
+/* 感想投稿 */
+
+document.getElementById("commentSubmit").addEventListener("click",async()=>{
+
+  const button=document.getElementById("commentSubmit");
+
+  const nameInput=document.getElementById("commentName");
+
+  const commentInput=document.getElementById("commentText");
+
+  const message=document.getElementById("commentMessage");
+
+  if(!currentCommentScriptId){
+
+    message.textContent="作品を選択してください。";
+
+    return;
+  }
+
+  const displayName=nameInput.value.trim()||"匿名";
+
+  const comment=commentInput.value.trim();
+
+  if(displayName.length>30){
+
+    message.textContent=
+      "お名前は30文字以内で入力してください。";
+
+    return;
+  }
+
+  if(!comment){
+
+    message.textContent="感想を入力してください。";
+
+    commentInput.focus();
+
+    return;
+  }
+
+  if(comment.length>500){
+
+    message.textContent=
+      "感想は500文字以内で入力してください。";
+
+    return;
+  }
+
+  if(!confirm("この感想を公開します。よろしいですか？"))return;
+
+  button.disabled=true;
+
+  message.textContent="投稿しています…";
+
+  const selectedScript=
+    scripts.find(s=>String(s.id)===currentCommentScriptId);
+
+  try{
+
+    const {error}=await db.from("script_comments").insert([{
+
+      script_id:currentCommentScriptId,
+      script_title:selectedScript?.title||"",
+      display_name:displayName,
+      comment:comment,
+      is_public:true
+
+    }]);
+
+    if(error)throw error;
+
+    nameInput.value="";
+    commentInput.value="";
+
+    message.textContent=
+      "感想を投稿しました。ありがとうございます！";
+
+    await loadComments(currentCommentScriptId);
+
+  }catch(err){
+
+    console.error("感想の投稿に失敗しました",err);
+
+    message.textContent=
+      "投稿できませんでした。時間をおいて再度お試しください。";
+
+    alert("感想の投稿に失敗しました："+err.message);
+
+  }finally{
+
+    button.disabled=false;
+  }
+});
+
+/* 新着・更新履歴 */
+
+async function loadHistory(){
+
+  const container=document.getElementById("historyCards");
+
+  try{
+
+    const {data,error}=await db
+      .from("script_history")
+      .select("id,script_id,script_title,update_type,version_name,note,created_at")
+      .order("created_at",{ascending:false})
+      .limit(9);
+
+    if(error)throw error;
+
+    if(!data||data.length===0){
+
+      container.innerHTML=
+        '<div class="history-empty">まだ更新履歴はありません。新しい脚本が登録されると、ここに表示されます。</div>';
+
+      return;
+    }
+
+    container.innerHTML=data.map(item=>{
+
+      const type=String(item.update_type||"").toUpperCase();
+
+      const label=
+        type==="NEW"?"NEW":
+        type==="REVISED"?"REVISED":
+        escapeHtml(item.update_type||"UPDATE");
+
+      const date=formatDate(item.created_at);
+
+      const detail=
+        item.note||item.version_name||"作品情報を更新しました。";
+
+      return `
+        <article class="card">
+
+          <span class="pill">${label}</span>
+
+          <h3>${escapeHtml(item.script_title||"作品")}</h3>
+
+          <div class="meta">
+            ${escapeHtml(date)}　／　
+            ${escapeHtml(item.version_name||"")}
+          </div>
+
+          <p>${escapeHtml(detail)}</p>
+
+        </article>
+      `;
+
+    }).join("");
+
+  }catch(err){
+
+    console.error("更新履歴の読み込みに失敗しました",err);
+
+    container.innerHTML=
+      '<div class="history-empty">更新履歴を読み込めませんでした。管理者がデータベースの設定を確認してください。</div>';
+  }
+}
+
+/* 公開脚本データの読み込み */
+
+async function loadPublicArchive(){
+
+  try{
+
+    const {data,error}=await db
+      .from("script_archive")
+      .select("scripts")
+      .eq("id",1)
+      .maybeSingle();
+
+    if(error)throw error;
+
+    if(data&&Array.isArray(data.scripts)){
+      scripts=data.scripts;
+    }
+
+  }catch(e){
+
+    console.warn("公開アーカイブを読み込めませんでした。",e);
+  }
+
+  render();
+}
+
+/* 初期表示 */
+
+render();
+
+loadPublicArchive();
+
+loadHistory();
+
+loadSiteNotice();
+
+</script>
+
+</body>
+</html>
