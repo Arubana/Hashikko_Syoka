@@ -1,3 +1,3 @@
 // Supabase connection settings. The publishable key is designed for browser use.
-window.SUPABASE_URL = "https://lfwheiiqmgyoyrwqirad.supabase.co";
-window.SUPABASE_ANON_KEY = "sb_publishable_Lp1qV3NHuuX9s6dYRyjN4A_rwNoDtqB";
+window.SUPABASE_URL = "https://ichuzjjmrsifdlmwmxlo.supabase.co";
+window.SUPABASE_ANON_KEY = "sb_publishable_8WWuKdudwZCFB2LYSC43Tg_a9a96t4m";

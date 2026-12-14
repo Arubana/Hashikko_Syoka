@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263d34"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>はしっこ書架｜Hashikko Syoka</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head><body data-page="apply">
+<div class="topline"><div class="wrap"></div></div>
+<header><div class="wrap">
+  <div class="brand"><small>Hashikko Syoka</small><h1>はしっこ書架</h1><p></p></div>
+  <nav>
+    <a href="index.html" data-page="home">ホーム</a>
+    <a href="works.html" data-page="works">脚本一覧</a>
+    <a href="updates.html" data-page="updates">新着・更新</a>
+    <a href="apply.html" data-page="apply">上演申請</a>
+    <a href="guide.html" data-page="guide">使用の際の注意</a>
+  </nav>
+</div></header>
+<main><div class="wrap"><!-- 上演申請 -->
+
+<section id="apply">
+
+  <div class="section-head">
+    <div>
+      <small>PERFORMANCE APPLICATION</small>
+      <h2>上演申請</h2>
+    </div>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted)">
+    上演を希望される方は、以下の項目をご記入ください。
+    送信された申請は管理者ページで確認します。
+  </p>
+
+  <form id="application">
+
+    <label>
+      学校名・団体名 *
+      <input required name="group" placeholder="例：〇〇高校 演劇部">
+    </label>
+
+    <label>
+      申請者氏名 *
+      <input required name="person" placeholder="お名前">
+    </label>
+
+    <label>
+      メールアドレス *
+      <input required type="email" name="email" placeholder="example@example.com">
+    </label>
+
+    <label>
+      上演したい作品 *
+      <select required name="work" id="applyWork">
+        <option value="">作品を選択</option>
+      </select>
+    </label>
+
+    <label>
+      希望バージョン
+      <input name="version" placeholder="例：第2版・改訂版">
+    </label>
+
+    <label>
+      上演予定日
+      <input name="date" type="date">
+    </label>
+
+    <label>
+      上演予定会場
+      <input name="venue" placeholder="会場名・所在地">
+    </label>
+
+    <label>
+      上演目的
+      <select name="purpose">
+        <option>文化祭</option>
+        <option>大会・コンクール</option>
+        <option>自主公演</option>
+        <option>授業・校内発表</option>
+        <option>その他</option>
+      </select>
+    </label>
+
+    <label class="full">
+      備考・質問
+      <textarea name="note" placeholder="上演人数や上演条件についての質問など"></textarea>
+    </label>
+
+    <label class="full checkline">
+      <input required type="checkbox" name="agree">
+      利用規約・著作権に関する注意事項を確認しました。
+    </label>
+
+    <div class="full">
+      <button class="btn red" type="submit">
+        申請内容を確認する
+      </button>
+
+      <span id="formMessage" style="font-size:12px;color:var(--red)"></span>
+    </div>
+
+  </form>
+
+</section>
+
+</div></main>
+<footer>
+  <div class="wrap">
+
+    <div class="footer-inner">
+
+      <div class="footer-copy">
+        <small>Hashikko Syoka</small>
+        <h2>はしっこ書架</h2>
+        <p></p>
+      </div>
+
+      <a class="footer-x"
+         href="https://x.com/engk_0503"
+         target="_blank"
+         rel="noopener noreferrer">
+        <span class="footer-x-mark"></span>
+        <span>
+          <small>AUTHOR'S ACCOUNT</small>
+          <strong>サイト主(Kano)のTwitter</strong>
+        </span>
+        <span class="footer-arrow">↗</span>
+      </a>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© HASHIKKO SYOKA</span>
+         </div>
+
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="archive.js"></script>
+</body></html>

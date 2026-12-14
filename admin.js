@@ -12,7 +12,7 @@ const db = window.supabase.createClient(
   window.SUPABASE_ANON_KEY
 );
 
-const ADMIN_USER_ID = "d0b442ea-bd44-4029-ad0a-e024bf3aeec4";
+const ADMIN_USER_ID = "d432374f-4772-4941-8b95-b5ca42874718";
 
 let data = [];
 let currentUser = null;

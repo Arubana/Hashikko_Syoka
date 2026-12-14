@@ -1,0 +1,243 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263d34">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>はしっこ書架｜Hashikko Syoka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="works">
+
+<div class="topline">
+  <div class="wrap"></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <small>Hashikko Syoka</small>
+      <h1>はしっこ書架</h1>
+      <p></p>
+    </div>
+
+    <nav>
+      <a href="index.html" data-page="home">ホーム</a>
+      <a href="works.html" data-page="works">脚本一覧</a>
+      <a href="updates.html" data-page="updates">新着・更新</a>
+      <a href="apply.html" data-page="apply">上演申請</a>
+      <a href="guide.html" data-page="guide">利用案内</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- 脚本一覧 -->
+  <section id="works">
+
+    <div class="section-head">
+      <div>
+        <small>COLLECTION / 01</small>
+        <h2>脚本一覧</h2>
+      </div>
+      <span class="meta" id="count">読み込み中</span>
+    </div>
+
+    <div class="tools">
+      <input
+        id="search"
+        type="search"
+        placeholder="タイトル・キーワードで検索"
+      >
+
+      <select id="cast">
+        <option value="">上演人数（指定なし）</option>
+        <option value="2">2人</option>
+        <option value="3">3人</option>
+        <option value="4">4人以上</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>タイトル</th>
+            <th>上演時間</th>
+            <th>バージョン</th>
+            <th>閲覧・ダウンロード</th>
+          </tr>
+        </thead>
+        <tbody id="scriptRows"></tbody>
+      </table>
+    </div>
+
+    <div class="empty" id="empty">
+      該当する脚本がありません。
+    </div>
+
+  </section>
+
+</div>
+</main>
+
+<!-- 脚本閲覧モーダル -->
+<div class="modal" id="reader">
+
+  <div class="modal-box">
+
+    <!-- 上部 -->
+    <div class="modal-top">
+
+      <div class="reader-heading">
+        <h2 id="readerTitle"></h2>
+        <div id="readerDetails" class="reader-details"></div>
+        <small id="readerVersion"></small>
+      </div>
+
+      <div class="reader-actions">
+        <button
+          class="close"
+          type="button"
+          onclick="closeReader()"
+        >
+          閉じる ×
+        </button>
+      </div>
+
+    </div>
+
+    <!-- バージョン選択 -->
+    <div
+      class="version-choices"
+      id="versionChoices"
+    ></div>
+
+    <!-- 脚本本文 -->
+    <div
+      class="reading"
+      id="readerBody"
+    ></div>
+
+    <!-- 上演申請 -->
+    <div class="reader-apply">
+      <p>
+        この脚本を上演してみたい方はこちら。
+      </p>
+
+      <a class="btn red" href="apply.html">
+        この脚本の上演を申請する →
+      </a>
+    </div>
+
+    <!-- 感想欄 -->
+    <div class="comment-section" id="commentSection">
+
+      <h3>この脚本への感想</h3>
+
+      <p class="comment-description">
+        作品を読んだ感想や、上演についての感想などをお寄せください。
+        個人情報や連絡先は書き込まないでください。
+      </p>
+
+      <div class="comment-form">
+
+        <label>
+          お名前（空欄の場合は匿名）
+          <input
+            id="commentName"
+            maxlength="30"
+            placeholder="匿名"
+          >
+        </label>
+
+        <label>
+          感想
+          <textarea
+            id="commentText"
+            maxlength="500"
+            placeholder="この脚本を読んだ感想を書いてください。"
+            required
+          ></textarea>
+        </label>
+
+        <div>
+          <button
+            class="btn red"
+            id="commentSubmit"
+            type="button"
+          >
+            感想を投稿する
+          </button>
+        </div>
+
+        <div
+          class="comment-message"
+          id="commentMessage"
+        ></div>
+
+      </div>
+
+      <div
+        id="commentList"
+        class="comment-list"
+      >
+        <div class="comment-empty">
+          感想を読み込んでいます…
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- フッター -->
+<footer>
+  <div class="wrap">
+
+    <div class="footer-inner">
+
+      <div class="footer-copy">
+        <small>Hashikko Syoka</small>
+        <h2>はしっこ書架</h2>
+        <p></p>
+      </div>
+
+      <a
+        class="footer-x"
+        href="https://x.com/engk_0503"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="footer-x-mark"></span>
+        <span>
+          <small>AUTHOR'S ACCOUNT</small>
+          <strong>サイト主(Kano)のTwitter</strong>
+        </span>
+        <span class="footer-arrow">↗</span>
+      </a>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© HASHIKKO SYOKA</span>
+          </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="archive.js"></script>
+
+</body>
+</html>
