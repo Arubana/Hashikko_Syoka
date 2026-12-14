@@ -1023,3 +1023,24 @@ select {
   max-width: 100%;
   box-sizing: border-box;
 }
+/* スマホ版・脚本閲覧画面の情報を横書きにする */
+#reader,
+#reader * {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+
+#readerDetails,
+#readerVersion,
+#versionChoices {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+#versionChoices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
