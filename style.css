@@ -1011,3 +1011,15 @@ select {
   border-top: none;
   border-bottom: none;
 }
+/* 脚本本文を常に横書きにする */
+#readerBody,
+.reading {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
